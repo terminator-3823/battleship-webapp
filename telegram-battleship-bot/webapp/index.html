@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Морской бой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ============ HEADER / STATUS BAR ============ -->
+  <header class="statusbar">
+    <div class="statusbar__brand">
+      <span class="statusbar__dot" id="connDot"></span>
+      <span class="statusbar__title">МОРСКОЙ БОЙ</span>
+    </div>
+    <div class="statusbar__meta">
+      <span class="statusbar__phase" id="phaseLabel">РАССТАНОВКА</span>
+    </div>
+  </header>
+
+  <!-- ============ SCREEN: SETUP ============ -->
+  <section class="screen" id="screen-setup">
+    <div class="panel">
+      <h2 class="panel__title">Расстановка флота</h2>
+      <p class="panel__hint">Выберите корабль в доке и укажите клетку на поле. Клавиша <b>R</b> или кнопка ниже — поворот.</p>
+    </div>
+
+    <div class="setup-layout">
+      <div class="board-wrap">
+        <div class="board-coords board-coords--top" id="coordsTopSetup"></div>
+        <div class="board-coords-row">
+          <div class="board-coords board-coords--left" id="coordsLeftSetup"></div>
+          <div class="board board--setup" id="boardSetup"></div>
+        </div>
+      </div>
+
+      <div class="dock" id="dock">
+        <div class="dock__title">Док кораблей</div>
+        <div class="dock__list" id="dockList"></div>
+        <button class="btn btn--ghost" id="rotateBtn" type="button">⟳ Повернуть (R)</button>
+      </div>
+    </div>
+
+    <div class="setup-actions">
+      <button class="btn btn--ghost" id="randomBtn" type="button">🎲 Случайно</button>
+      <button class="btn btn--ghost" id="resetBtn" type="button">↺ Сбросить</button>
+      <button class="btn btn--primary" id="startBtn" type="button" disabled>Начать бой ▶</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: BATTLE ============ -->
+  <section class="screen" id="screen-battle" hidden>
+    <div class="battle-log" id="battleLog" aria-live="polite"></div>
+
+    <div class="battle-layout">
+      <div class="board-col">
+        <div class="board-col__label">Противник <span class="tag tag--enemy">цель</span></div>
+        <div class="board-wrap">
+          <div class="board-coords board-coords--top" id="coordsTopEnemy"></div>
+          <div class="board-coords-row">
+            <div class="board-coords board-coords--left" id="coordsLeftEnemy"></div>
+            <div class="board board--enemy" id="boardEnemy">
+              <div class="radar-sweep" id="radarSweep" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-col board-col--own">
+        <div class="board-col__label">Ваш флот <span class="tag tag--own">оборона</span></div>
+        <div class="board-wrap board-wrap--mini">
+          <div class="board board--own board--mini" id="boardOwn"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-strip__item">
+        <span class="stat-strip__val" id="statShots">0</span>
+        <span class="stat-strip__lbl">выстрелов</span>
+      </div>
+      <div class="stat-strip__item">
+        <span class="stat-strip__val" id="statHits">0</span>
+        <span class="stat-strip__lbl">попаданий</span>
+      </div>
+      <div class="stat-strip__item">
+        <span class="stat-strip__val" id="statAcc">0%</span>
+        <span class="stat-strip__lbl">точность</span>
+      </div>
+      <div class="stat-strip__item">
+        <span class="stat-strip__val" id="statTime">00:00</span>
+        <span class="stat-strip__lbl">время</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: RESULT ============ -->
+  <section class="screen screen--center" id="screen-result" hidden>
+    <div class="result-card" id="resultCard">
+      <div class="result-card__icon" id="resultIcon">🏆</div>
+      <h2 class="result-card__title" id="resultTitle">Победа</h2>
+      <p class="result-card__text" id="resultText">Флот противника уничтожен.</p>
+      <div class="result-card__stats" id="resultStats"></div>
+      <div class="result-card__actions">
+        <button class="btn btn--primary" id="playAgainBtn" type="button">Играть снова</button>
+        <button class="btn btn--ghost" id="closeBtn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
